@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museu Histórico Virtual de PeryPery</title>
+  <meta name="description" content="Patrimônios, personalidades e tradições de Piripiri, Piauí, em um museu virtual.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- "?v=" com a hora atual: o navegador sempre busca a versão mais nova dos arquivos do site -->
+  <script>window.versao = ["", "localhost", "127.0.0.1"].includes(location.hostname) ? Date.now() : ""; document.write('<link rel="stylesheet" href="estilo.css?v=' + versao + '">');</script>
+</head>
+<body>
+  <!-- Ícones do museu: traço único, pontas retas, como placas de sinalização -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arco" viewBox="0 0 32 40"><path d="M2 39h28M5 39V17a11 11 0 0 1 22 0v22M11 39V18a5 5 0 0 1 10 0v21" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-esq" viewBox="0 0 24 24"><path d="M22 12H3M10 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-divisa" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><path d="M3 7.5h4l1.5-2.5h7L17 7.5h4v11.5H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-acervo" viewBox="0 0 24 24"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Museu Histórico Virtual de PeryPery, voltar ao topo">
+      <svg class="marca-arco" aria-hidden="true"><use href="#i-arco"/></svg>
+      <span class="marca-texto">
+        <span class="marca-cidade">PeryPery</span>
+        <span class="marca-nome">Museu Histórico Virtual</span>
+      </span>
+    </a>
+    <nav class="salas" aria-label="Salas do museu"></nav>
+    <button class="botao-catalogo" type="button" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-acervo"/></svg> Catálogo
+    </button>
+  </header>
+
+  <!-- Uma seção (parede) por sala, criada a partir do modelo abaixo -->
+  <main class="museu"></main>
+
+  <template id="modelo-sala">
+    <section class="parede">
+      <div class="ano-fundo" aria-hidden="true"></div>
+      <div class="exposicao">
+        <div class="trilho-janela">
+          <ol class="trilho"></ol>
+        </div>
+        <article class="placa" hidden></article>
+      </div>
+      <nav class="navegacao" aria-label="Navegar pela sala">
+        <button class="nav-botao nav-ant" type="button"><svg aria-hidden="true"><use href="#i-esq"/></svg> Anterior</button>
+        <span class="contador" aria-live="polite"></span>
+        <button class="nav-botao nav-prox" type="button">Próximo <svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+      </nav>
+    </section>
+  </template>
+
+  <dialog class="detalhe" aria-label="Detalhes do item">
+    <button class="fechar" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <div class="detalhe-corpo"></div>
+  </dialog>
+
+  <dialog class="catalogo" aria-label="Catálogo do acervo">
+    <button class="fechar" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <h2>Catálogo do acervo</h2>
+    <label class="busca-campo">
+      <svg aria-hidden="true"><use href="#i-busca"/></svg>
+      <input class="busca" type="search" autofocus placeholder="Buscar por nome, lugar ou data" aria-label="Buscar no acervo">
+    </label>
+    <div class="catalogo-lista"></div>
+  </dialog>
+
+  <script>
+    document.write('<script src="acervo.js?v=' + versao + '"><\/script>');
+    document.write('<script src="museu.js?v=' + versao + '"><\/script>');
+  </script>
+</body>
+</html>

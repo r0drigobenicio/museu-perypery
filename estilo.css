@@ -1,0 +1,755 @@
+/* Museu Histórico Virtual de PeryPery — estilos
+
+   Identidade: paredes de cal pigmentada, como as casas do sertão do Piauí
+   (anil, terra, verde, urucum), com reboco irregular e luz vinda do teto.
+   As fichas abertas (história e catálogo) são painéis de vidro fosco.
+   A cor de cada parede vem da sala (acervo.js → cor). */
+
+:root {
+  --parede: #7b2f1d;
+  --cal: #f1e8d6;            /* texto sobre a parede */
+  --cal-suave: rgba(241, 232, 214, 0.74);
+  --cal-linha: rgba(241, 232, 214, 0.28);
+  --latao: #d2ac64;          /* destaques sobre a parede */
+  --tinta: #2a1c12;          /* texto sobre o papel */
+  --altura-quadro: min(50vh, 480px);
+  --titulo: "Marcellus", Georgia, serif;
+  --texto: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --troca: 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  /* reboco: manchas grandes e irregulares */
+  --reboco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.007' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0 0 0 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+  /* grão fino da cal / do papel */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+/* as salas "encaixam" na tela ao rolar, sem prender o visitante */
+html { scroll-snap-type: y proximity; }
+
+body {
+  background: #140d09;
+  color: var(--cal);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+svg { width: 1.25em; height: 1.25em; flex: none; }
+
+:focus-visible { outline: 2px solid var(--latao); outline-offset: 4px; }
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.1rem clamp(1rem, 4vw, 3.5rem) 1.6rem;
+  /* sombra suave em vez de barra: a parede continua visível por baixo */
+  background: linear-gradient(to bottom, rgba(14, 8, 5, 0.62), rgba(14, 8, 5, 0.32) 60%, transparent);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.marca-arco { width: 1.7rem; height: 2.1rem; color: var(--latao); }
+.marca-texto { display: flex; flex-direction: column; line-height: 1; }
+.marca-cidade { font-family: var(--titulo); font-weight: 400; font-size: 1.7rem; letter-spacing: 0; }
+.marca-nome { margin-top: 0.3rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; color: var(--cal-suave); }
+
+.salas { display: flex; gap: 1.9rem; margin-left: auto; }
+.salas a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--cal-suave);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.salas a:hover { color: var(--cal); }
+.salas a[aria-current="page"] { color: var(--cal); border-color: var(--latao); }
+
+.botao-catalogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--cal-linha);
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.botao-catalogo svg { width: 1.05rem; height: 1.05rem; }
+.botao-catalogo:hover { background: var(--cal); color: var(--tinta); border-color: var(--cal); }
+
+/* ---------- Parede ---------- */
+
+.parede {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background-color: var(--parede);
+  background-image:
+    var(--grao),
+    var(--reboco),
+    /* luz do teto lavando a parede */
+    radial-gradient(ellipse 75% 60% at 45% -8%, rgba(255, 233, 196, 0.26), transparent 70%),
+    /* a cal fica mais escura perto do chão */
+    linear-gradient(to bottom, rgba(255, 245, 225, 0.05), transparent 45%, rgba(10, 5, 2, 0.42)),
+    /* cantos na penumbra */
+    radial-gradient(ellipse 120% 95% at 50% 40%, transparent 55%, rgba(10, 5, 2, 0.5));
+  background-size: 220px 220px, cover, auto, auto, auto;
+}
+
+/* rodapé de madeira pintada, como nas paredes de verdade */
+.parede::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--parede) 45%, #000), color-mix(in srgb, var(--parede) 30%, #000));
+  border-top: 1px solid rgba(255, 240, 215, 0.1);
+  box-shadow: 0 -18px 30px -12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.exposicao {
+  position: absolute;
+  inset: 6rem 0 7rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  align-items: center;
+}
+
+/* Ano gigante gravado na parede (sala Linha do tempo) */
+.ano-fundo {
+  position: absolute;
+  top: 6rem;
+  bottom: 7rem;
+  left: 0;
+  width: 61.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: min(26vw, 60vh);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(241, 232, 214, 0.14);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.trilho-janela {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  /* fade à direita: indica que há mais obras para puxar */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 58%, transparent 98%);
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 58%, transparent 98%);
+}
+.trilho-janela:active { cursor: grabbing; }
+
+/* Abertura da sala: sem placa, o trilho usa a largura toda */
+.exposicao.abertura .trilho-janela {
+  grid-column: 1 / -1;
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to right, #000 72%, transparent 98%);
+}
+
+.trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform var(--troca);
+}
+
+.obra {
+  position: relative;
+  flex: none;
+  opacity: 0.45;
+  filter: brightness(0.6) saturate(0.75);
+  transform: scale(0.82);
+  transform-origin: left center;
+  transition: opacity var(--troca), filter var(--troca), transform var(--troca);
+  cursor: pointer;
+}
+.obra.ativa { opacity: 1; filter: none; transform: none; cursor: default; }
+.obra.ativa .quadro { cursor: pointer; }
+/* hover no quadro em destaque: a foto aproxima levemente dentro da moldura
+   (a moldura fica parada; .quadro-foto recorta o que passa da borda) */
+.quadro-foto { display: block; overflow: hidden; }
+.quadro-foto img { transition: transform 0.4s ease; }
+/* ...e uma luz dourada acende por dentro da moldura, nas bordas da foto */
+.quadro-foto { position: relative; }
+.quadro-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 26px 2px rgba(210, 172, 100, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+/* ...e a própria moldura (a faixa em volta da foto) fica num dourado mais vivo.
+   Gradiente não tem transição, então o dourado vivo é uma camada que aparece por cima
+   da moldura e por baixo da foto. */
+.quadro { position: relative; }
+.moldura-dourada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--grao),
+    linear-gradient(145deg, #8f6d2b 0%, #e8c67e 28%, #a8843f 52%, #f2d690 74%, #8a6828 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 18, 4, 0.6),
+    inset 0 0 0 5px rgba(255, 240, 200, 0.2),
+    inset 0 0 0 7px rgba(30, 18, 4, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.quadro-foto { z-index: 1; }
+/* ...e a sombra projetada na parede cresce, como se o quadro se afastasse dela.
+   Fica numa camada atrás da moldura, que só aparece no hover (sombra tem transição suave assim). */
+.quadro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 52px 60px -24px rgba(6, 2, 0, 0.9), 0 16px 30px rgba(6, 2, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .obra.ativa .quadro:hover .quadro-foto img { transform: scale(1.04); }
+  .obra.ativa .quadro:hover .quadro-foto::after { opacity: 1; }
+  .obra.ativa .moldura-dourada:hover::before { opacity: 1; }
+  .obra.ativa .quadro:hover::after { opacity: 1; }
+}
+
+/* ---------- Texto de parede (abertura da sala) ---------- */
+
+.obra-intro { width: min(38rem, 76vw); }
+.titulo-sala {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 7.2vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+.obra-intro p { max-width: 31em; margin: 0 0 0.85em; color: var(--cal-suave); }
+
+/* Dica de ação: setas em onda contínua para a direita */
+.obra-intro .dica,
+.linha-cabeca .dica {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--latao);
+}
+.dica-setas { display: inline-flex; }
+.dica-setas svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-left: -0.45rem;
+  animation: onda-seta 1.4s ease-in-out infinite;
+}
+.dica-setas svg:nth-child(2) { animation-delay: 0.18s; }
+.dica-setas svg:nth-child(3) { animation-delay: 0.36s; }
+@keyframes onda-seta {
+  0%, 100% { opacity: 0.15; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+
+/* ---------- Linha do tempo: caminho na parede ----------
+   Uma trilha sinuosa com um marco por ano. A trilha fica dourada até o marco
+   selecionado; clicar num marco abre a ficha do evento. */
+
+.parede-linha {
+  display: flex;
+  flex-direction: column;
+  padding: 8.6rem 0 2.2rem; /* mais respiro abaixo do topo; o caminho logo em seguida */
+}
+.linha-cabeca {
+  padding: 0 clamp(1.5rem, 6vw, 5.5rem);
+  max-width: 48rem;
+}
+.linha-cabeca .titulo-sala { font-size: clamp(2.6rem, 5vw, 4.6rem); margin-bottom: 1rem; }
+.linha-cabeca p { max-width: 36em; margin: 0 0 0.6em; color: var(--cal-suave); }
+.linha-cabeca .dica { margin-top: 1.2rem; }
+
+.caminho-janela {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.caminho-janela::-webkit-scrollbar { display: none; }
+.caminho-janela.arrastando { cursor: grabbing; }
+.caminho-janela.arrastando .marco { pointer-events: none; }
+.caminho { position: relative; height: 100%; }
+
+/* tamanho igual ao do caminho (a regra geral "svg" é para ícones pequenos) */
+.caminho-trilha { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trilha-fundo { fill: none; stroke: rgba(241, 232, 214, 0.3); stroke-width: 2; }
+.trilha-luz {
+  fill: none;
+  stroke: var(--latao);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.trilha-medida { fill: none; stroke: none; }
+
+/* cada marco: ponto sobre a trilha, com ano e título acima (cima) ou abaixo (baixo) */
+.marco {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 210px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cal);
+  text-align: center;
+  cursor: pointer;
+}
+.marco.cima { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 9px)); }
+.marco.baixo { transform: translate(-50%, -9px); }
+.marco-ponto {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--cal-suave);
+  background: var(--parede);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--parede) 70%, transparent);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.marco-ano {
+  font-family: var(--titulo);
+  font-size: 2.1rem;
+  line-height: 1;
+  transition: color 0.25s;
+}
+.marco-titulo {
+  max-width: 190px;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--cal-suave);
+  text-wrap: balance;
+  transition: color 0.25s;
+}
+/* marco com texto no lugar do ano (ex.: "Antes de 1777") */
+.marco-ano-texto { font-size: 1.45rem; padding-top: 0.3rem; }
+.marco-foto { width: 0.95rem; height: 0.95rem; margin-left: 0.35rem; vertical-align: -0.12rem; color: var(--latao); }
+.marco:hover .marco-ponto,
+.marco.ativo .marco-ponto { background: var(--latao); border-color: var(--latao); transform: scale(1.3); }
+.marco:hover .marco-ano,
+.marco.ativo .marco-ano { color: var(--latao); }
+.marco:hover .marco-titulo,
+.marco.ativo .marco-titulo { color: var(--cal); }
+.marco:focus-visible { outline: none; }
+.marco:focus-visible .marco-ponto { outline: 2px solid var(--latao); outline-offset: 5px; }
+
+.parede-linha .navegacao { position: static; inset: auto; width: auto; margin: 0.6rem 0 0; }
+
+/* ---------- Molduras ---------- */
+
+.quadro {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  /* sombra projetada para baixo: a luz vem do teto */
+  box-shadow: 0 34px 40px -22px rgba(6, 2, 0, 0.85), 0 6px 14px rgba(6, 2, 0, 0.35);
+}
+/* A moldura acompanha a proporção da foto (vertical, quadrada ou 16:9) */
+.quadro img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: var(--altura-quadro);
+  max-width: 44vw;
+}
+.quadro .foto-pendente {
+  height: var(--altura-quadro);
+  max-width: 44vw;
+}
+
+/* dourado envelhecido, sem brilho de plástico */
+.moldura-dourada {
+  padding: 15px;
+  background:
+    var(--grao),
+    linear-gradient(145deg, #5e4519 0%, #a7843f 28%, #6f5320 52%, #b8964f 74%, #5a4218 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 18, 4, 0.7),
+    inset 0 0 0 5px rgba(255, 236, 190, 0.14),
+    inset 0 0 0 7px rgba(30, 18, 4, 0.55),
+    0 34px 40px -22px rgba(6, 2, 0, 0.85), 0 6px 14px rgba(6, 2, 0, 0.35);
+}
+.moldura-dourada > * { box-shadow: 0 0 0 1px #2c1e08; }
+
+/* madeira escura, para fotografias antigas */
+.moldura-escura {
+  padding: 11px;
+  background: var(--grao), linear-gradient(160deg, #3a291d, #1a110b 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 230, 200, 0.08), 0 34px 40px -22px rgba(6, 2, 0, 0.85), 0 6px 14px rgba(6, 2, 0, 0.35);
+}
+
+/* passe-partout de papel com filete escuro */
+.moldura-clara {
+  padding: 28px;
+  background: var(--grao), #efe7d6;
+  border: 6px solid #23170e;
+}
+
+/* Foto que ainda não chegou: cartão de arquivo com cantoneiras */
+.foto-pendente {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(42, 28, 18, 0.6);
+  word-break: break-all;
+  background:
+    linear-gradient(135deg, #3a2a1c 0 14px, transparent 14px) top left / 30px 30px no-repeat,
+    linear-gradient(225deg, #3a2a1c 0 14px, transparent 14px) top right / 30px 30px no-repeat,
+    linear-gradient(45deg, #3a2a1c 0 14px, transparent 14px) bottom left / 30px 30px no-repeat,
+    linear-gradient(315deg, #3a2a1c 0 14px, transparent 14px) bottom right / 30px 30px no-repeat,
+    var(--grao),
+    #d8c9aa;
+}
+.foto-pendente strong { font-family: var(--titulo); font-weight: 400; font-size: 1.25rem; color: var(--tinta); word-break: normal; }
+
+/* ---------- Placa (etiqueta da obra) ---------- */
+
+.placa {
+  padding: 0 clamp(1.5rem, 6vw, 5.5rem) 0 1rem;
+  max-width: 33rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.placa.trocando { opacity: 0; transform: translateY(8px); }
+
+.placa-data { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.95rem; color: var(--latao); }
+.placa h3 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.7rem;
+  text-wrap: balance;
+}
+.placa-local { margin: 0; color: var(--cal-suave); font-size: 0.95rem; }
+.placa-resumo {
+  margin: 1.2rem 0 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--cal-linha);
+  max-width: 28em;
+}
+
+.botao-detalhe {
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  background: var(--cal);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 2px;
+  transition: background 0.2s, box-shadow 0.3s ease;
+}
+/* hover: clareia e ganha uma sombra em volta, como se descolasse da parede */
+.botao-detalhe:hover { background: #fff; box-shadow: 0 8px 24px rgba(8, 3, 1, 0.45), 0 2px 6px rgba(8, 3, 1, 0.3); }
+
+/* ---------- Anterior / Próximo ----------
+   Só contorno, com seta desenhada: não se confunde com o botão cheio "Ler a história". */
+.navegacao {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 0;
+  width: 61.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  transition: left var(--troca), width var(--troca);
+}
+/* na abertura da sala, fica embaixo das obras (lado direito) */
+.exposicao.abertura + .navegacao { left: 45%; width: 55%; }
+
+.nav-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.3rem;
+  padding: 0 1.4rem;
+  font-weight: 600;
+  font-size: 1rem;
+  background: rgba(14, 8, 5, 0.16);
+  border: 1px solid rgba(241, 232, 214, 0.55);
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.nav-botao svg { width: 1.4rem; height: 1.4rem; transition: transform 0.25s; }
+.nav-prox:hover:not(:disabled) svg { transform: translateX(3px); }
+.nav-ant:hover:not(:disabled) svg { transform: translateX(-3px); }
+.nav-botao:hover:not(:disabled) { background: var(--cal); color: var(--tinta); border-color: var(--cal); }
+.nav-botao:disabled { opacity: 0.25; cursor: default; }
+.contador {
+  min-width: 5.5rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  color: var(--cal-suave);
+}
+
+/* ---------- Fichas (vidro fosco) ----------
+   O modal é um painel de vidro: a parede da sala aparece desfocada por trás. */
+
+dialog {
+  border: 1px solid rgba(255, 244, 225, 0.16);
+  border-radius: 6px;
+  padding: 0;
+  color: var(--cal);
+  background:
+    linear-gradient(150deg, rgba(255, 244, 225, 0.13), rgba(255, 244, 225, 0.03) 45%, rgba(20, 12, 8, 0.12)),
+    rgba(28, 17, 11, 0.38);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 235, 0.22),
+    0 40px 90px rgba(0, 0, 0, 0.45);
+}
+/* Barras de rolagem finas, no tom da cal, em vez do padrão do navegador */
+html, dialog, dialog * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(241, 232, 214, 0.22) transparent;
+}
+.ficha:hover, .catalogo:hover { scrollbar-color: rgba(241, 232, 214, 0.42) transparent; }
+
+/* Com um modal aberto, a página atrás não rola */
+html:has(dialog[open]) { overflow: hidden; }
+/* reserva o espaço da barra, para o layout não "pular" ao travar */
+html { scrollbar-gutter: stable; }
+
+/* fundo só escurece um pouco, para o vidro ter o que desfocar */
+dialog::backdrop { background: rgba(12, 6, 3, 0.28); }
+
+.fechar {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid rgba(255, 244, 225, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 244, 225, 0.08);
+  color: var(--cal);
+  transition: background 0.2s, color 0.2s;
+}
+.fechar:hover { background: var(--cal); color: var(--tinta); }
+
+.detalhe { width: min(1200px, 94vw); height: min(840px, 92dvh); overflow: hidden; }
+.detalhe.sem-foto { width: min(720px, 94vw); height: auto; max-height: 92dvh; }
+.detalhe.sem-foto .detalhe-corpo { display: block; height: auto; }
+.detalhe.sem-foto .ficha { max-height: 92dvh; }
+.detalhe-corpo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); height: 100%; }
+
+.galeria { display: flex; flex-direction: column; min-height: 0; background: rgba(8, 4, 2, 0.32); border-right: 1px solid rgba(255, 244, 225, 0.1); }
+.foto-grande { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 1.8rem; cursor: zoom-in; }
+.foto-grande img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+.foto-grande .foto-pendente { height: 70%; }
+.foto-grande img { user-select: none; -webkit-user-drag: none; }
+/* Zoom: sem barras de rolagem; a foto é movida arrastando (museu.js) */
+.foto-grande.ampliada { overflow: hidden; display: block; padding: 0; cursor: grab; touch-action: none; }
+.foto-grande.ampliada.arrastando { cursor: grabbing; }
+.foto-grande.ampliada img { max-width: none; max-height: none; width: 200%; box-shadow: none; }
+.legenda { margin: 0; padding: 0.7rem 1.8rem; font-size: 0.88rem; color: var(--cal-suave); }
+.legenda em { display: block; font-style: normal; font-size: 0.8rem; opacity: 0.75; }
+.fotos-extras { display: flex; gap: 0.5rem; padding: 0 1.8rem 1.3rem; overflow-x: auto; }
+.fotos-extras button { flex: none; width: 4.6rem; height: 3.4rem; padding: 0; border: 1px solid transparent; border-radius: 3px; overflow: hidden; opacity: 0.5; background: none; }
+.fotos-extras button[aria-current="true"] { opacity: 1; border-color: var(--latao); }
+.fotos-extras img, .fotos-extras .foto-pendente { width: 100%; height: 100%; object-fit: cover; padding: 0; aspect-ratio: auto; }
+
+.ficha { overflow-y: auto; padding: 3.6rem clamp(1.5rem, 3vw, 3rem) 2.5rem; }
+.ficha h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+.ficha-texto { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--cal-linha); }
+.ficha-texto p { margin: 0 0 1em; max-width: 34em; line-height: 1.7; }
+
+.catalogo { width: min(1100px, 94vw); max-height: 90dvh; padding: 2.6rem clamp(1.2rem, 3vw, 2.6rem); }
+.catalogo h2 { font-family: var(--titulo); font-weight: 400; font-size: 2.6rem; letter-spacing: -0.02em; margin: 0 0 1.2rem; }
+.busca-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 244, 225, 0.2);
+  border-radius: 4px;
+  background: rgba(255, 244, 225, 0.07);
+  color: var(--cal-suave);
+  transition: border-color 0.2s, background 0.2s;
+}
+.busca {
+  flex: 1;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--cal);
+  background: none;
+  border: 0;
+  padding: 0.8rem 0;
+}
+.busca:focus { outline: none; }
+.busca-campo:focus-within { color: var(--cal); border-color: var(--latao); background: rgba(255, 244, 225, 0.11); }
+.busca::-webkit-search-cancel-button {
+  /* "limpar busca": × dourado no traço dos ícones do site; no hover ganha um círculo suave */
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='%23d2ac64' stroke-width='2.4'/%3E%3C/svg%3E") center / 0.95rem no-repeat;
+  transition: background-color 0.2s;
+}
+.busca::-webkit-search-cancel-button:hover { background-color: rgba(210, 172, 100, 0.16); }
+.busca::placeholder { color: rgba(241, 232, 214, 0.45); }
+.catalogo h3 { font-family: var(--titulo); font-weight: 400; font-size: 1.5rem; margin: 1.8rem 0 0.9rem; }
+.catalogo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.4rem 1.2rem; }
+.catalogo li a { display: block; text-decoration: none; }
+.catalogo li .capa { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; background: rgba(255, 244, 225, 0.08); }
+.capa-vazia { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--titulo); font-size: 2rem; color: var(--latao); }
+.catalogo li img, .catalogo li .foto-pendente { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; padding: 0.5rem; font-size: 0.68rem; }
+.catalogo li .foto-pendente strong { font-size: 1rem; }
+.catalogo li img { padding: 0; transition: transform 0.4s ease; }
+.catalogo li a:hover img { transform: scale(1.04); }
+.catalogo li span { display: block; margin-top: 0.5rem; font-weight: 600; line-height: 1.3; }
+.catalogo li small { color: var(--cal-suave); }
+.catalogo-vazio { color: var(--cal-suave); }
+
+/* ---------- Celular e tablet ---------- */
+
+@media (max-width: 860px) {
+  .parede-linha { padding-top: 7.4rem; }
+  .linha-cabeca { padding: 0 1.4rem; }
+  .caminho-janela { flex: none; height: 360px; min-height: 0; }
+  .marco { width: 160px; }
+  .marco-ano { font-size: 1.7rem; }
+  .marco-titulo { max-width: 150px; font-size: 0.85rem; }
+  .parede-linha .navegacao { margin-top: 0.4rem; }
+  .topo { flex-wrap: wrap; gap: 0.6rem 1rem; padding: 0.9rem 1rem 1.2rem; background: linear-gradient(to bottom, rgba(14, 8, 5, 0.8), rgba(14, 8, 5, 0.45) 75%, transparent); }
+  .salas { order: 3; width: 100%; margin: 0; overflow-x: auto; gap: 1.4rem; white-space: nowrap; scrollbar-width: none; }
+  .botao-catalogo { margin-left: auto; }
+  /* Celular: obra, botões e placa empilhados, nessa ordem, sem espaços vazios.
+     A altura da área das obras acompanha a obra em destaque (museu.js), então
+     fotos deitadas sobem a placa e o "Ler a história" aparece sem rolar. */
+  .parede { display: flex; flex-direction: column; height: auto; min-height: 100dvh; padding: 7.2rem 0 2rem; }
+  .exposicao { display: contents; }
+  /* abertura da sala (sem placa): texto e botões centralizados na altura da tela */
+  .parede:has(.exposicao.abertura) { justify-content: center; }
+  .trilho-janela {
+    order: 1;
+    /* obra encostada no topo e espaço livre embaixo: a sombra termina suave, sem corte */
+    align-items: flex-start;
+    padding-top: 1rem;
+    height: 54vh;
+    transition: height 0.5s ease;
+    -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
+    mask-image: linear-gradient(to right, #000 70%, transparent);
+  }
+  .ano-fundo { width: 100%; top: 7.6rem; bottom: auto; height: 50vw; font-size: 42vw; }
+  :root { --altura-quadro: min(33vh, 380px); }
+  .quadro img, .quadro .foto-pendente { max-width: 64vw; }
+  .trilho { gap: 1.25rem; align-items: flex-start; }
+  .moldura-clara { padding: 16px; }
+  .placa { order: 3; padding: 0.9rem 1.4rem 1rem; max-width: none; }
+  .placa-resumo { margin: 0.9rem 0 1.2rem; padding-top: 0.9rem; }
+  .navegacao,
+  .exposicao.abertura + .navegacao { order: 2; position: relative; z-index: 2; inset: auto; width: auto; gap: 0.6rem; margin-top: -1.4rem; }
+  .nav-botao { min-height: 3rem; padding: 0 1rem; font-size: 0.95rem; }
+  .contador { min-width: 3.5rem; font-size: 1.05rem; }
+  .detalhe-corpo { display: block; overflow-y: auto; }
+  /* a área da foto tem a altura da foto: sem sobras acima nem abaixo */
+  .galeria { height: auto; }
+  .foto-grande { flex: none; padding: 3.8rem 1rem 0.6rem; }
+  .foto-grande img { max-height: 55dvh; }
+  .foto-grande .foto-pendente { height: 40dvh; }
+  .legenda { padding: 0.5rem 1.4rem 0.9rem; }
+  .fotos-extras { padding: 0 1.4rem 1rem; }
+  .ficha { overflow: visible; padding-top: 1.6rem; }
+}
+
+/* Fora do celular a área das obras ocupa a altura toda, mesmo que tenha ficado
+   uma altura de celular aplicada pelo museu.js (ex.: ao girar o tablet) */
+@media (min-width: 861px) {
+  .trilho-janela { height: 100% !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
