@@ -193,7 +193,7 @@
   }
 
   const timersPlaca = [];
-  function mostrar(i, p) {
+  function mostrar(i, p, suave = true) {
     const s = salas[i];
     posicoes[i] = Math.max(0, Math.min(s.itens.length, p));
     const pos = posicoes[i];
@@ -208,7 +208,7 @@
       acenderTrilha(i);
       if (it) {
         const janela = parte(i, ".caminho-janela");
-        janela.scrollTo({ left: marcos[pos - 1].offsetLeft - janela.clientWidth / 2, behavior: semMovimento ? "auto" : "smooth" });
+        janela.scrollTo({ left: marcos[pos - 1].offsetLeft - janela.clientWidth / 2, behavior: suave && !semMovimento ? "smooth" : "auto" });
       }
       if (i === atual) atualizarLink();
       return;
@@ -300,10 +300,10 @@
     const j = salas[i].itens.findIndex((it) => it.id === idItem);
     atual = i;
     marcarAba();
-    if (j >= 0) mostrar(i, j + 1);
+    if (j >= 0) mostrar(i, j + 1, suave);
     irParaSala(i, suave);
   }
-  addEventListener("hashchange", () => lerRota(true)); // ex.: itens do catálogo
+  addEventListener("hashchange", () => lerRota(true)); // ex.: link editado na barra de endereço
 
   /* ---------- detalhes ---------- */
 
@@ -463,31 +463,21 @@
     el.catalogo.showModal();
     animarModal(el.catalogo, true);
   });
-  // Espera a sala chegar (quase) ao topo e a obra parar de se mover, para a ficha nascer do quadro já no lugar.
-  // Resolve false se a sala não chegar (ex.: a pessoa rolou para outro lugar no caminho).
-  const chegada = (i) => new Promise((resolver) => {
-    const limite = Date.now() + 3000;
-    let antes = "";
-    const relogio = setInterval(() => {
-      const r = parte(i, ".obra.ativa, .marco.ativo").getBoundingClientRect();
-      const agora = `${Math.round(r.left)},${Math.round(r.top)}`;
-      const chegou = Math.abs(secoes[i].getBoundingClientRect().top) < innerHeight * 0.2 && agora === antes;
-      if (chegou || Date.now() > limite) { clearInterval(relogio); resolver(chegou); }
-      antes = agora;
-    }, 120);
-  });
   el.busca.addEventListener("input", () => montarCatalogo(el.busca.value));
   el.lista.addEventListener("click", async (e) => {
     const a = e.target.closest("a");
     if (!a) return;
     e.preventDefault();
-    await fecharModal(el.catalogo); // volta para o botão e só então rola até o item
+    if (fechando.has(el.catalogo)) return; // clique duplo
+    // Vai ao item na hora, por trás do catálogo, e abre a ficha assim que ele fecha
     history.replaceState(null, "", a.getAttribute("href"));
-    lerRota(true);
-    const i = atual, pos = posicoes[i];
-    const chegou = await chegada(i);
-    // abre a ficha, a menos que a pessoa já tenha escolhido outra coisa nesse meio tempo
-    if (chegou && posicoes[i] === pos && !document.querySelector("dialog[open]")) abrirDetalhe(i);
+    document.documentElement.classList.add("sem-transicao");
+    lerRota(false);
+    document.body.offsetWidth; // aplica as posições novas antes de religar as transições
+    document.documentElement.classList.remove("sem-transicao");
+    const i = atual;
+    await fecharModal(el.catalogo);
+    abrirDetalhe(i);
   });
   document.querySelectorAll(".fechar").forEach((b) => b.addEventListener("click", () => fecharModal(b.closest("dialog"))));
   // Fecha só com clique FORA do painel (no fundo escurecido); clicar nas bordas/margens do painel não fecha
