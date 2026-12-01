@@ -474,15 +474,15 @@ A data passou a ser comemorada todo ano como o aniversário do município. Nas r
         {
           id: "igreja-matriz",
           titulo: "Igreja Matriz de Nossa Senhora dos Remédios",
-          data: "1884",
+          data: "1954",
           local: "Av. Tomaz Rebelo, Centro",
           resumo:
             "Templo da padroeira da cidade e ponto de encontro das grandes celebrações religiosas.",
           texto: `A história da primeira igreja de Piripiri começa em 1844. Naquele ano, o Padre Domingos de Freitas e Silva, fundador da cidade, construiu uma pequena capela dedicada a Nossa Senhora do Rosário, em homenagem aos seus escravos.
 
-Em 1853, a capela passou a se chamar Nossa Senhora dos Remédios, a atual padroeira. Em 1884, deu lugar à primeira Igreja Matriz, que funcionou até ser substituída pelo templo de hoje.
+Em 1853, a capela passou a se chamar Nossa Senhora dos Remédios, a atual padroeira. Em 1884, deu lugar à primeira Igreja Matriz, que funcionou até ser substituída pelo templo de hoje, construído pelos frades franciscanos em 1954.
 
-(Texto baseado no perfil @piripiri.piaui)
+(Texto baseado no perfil @piripiri.piaui, com a construção de 1954 baseada na Wikipédia, no blog da ClickBus e em post do perfil @indica.piaui)
 
 Complemento: o Padre Freitas celebrou a primeira missa de Piripiri na capela que construiu ao lado da casa da fazenda. Segundo o pesquisador F. Newton, a mudança do nome de Nossa Senhora do Rosário para Nossa Senhora dos Remédios foi feita em 16 de outubro de 1853 por Antônio de Freitas e Silva Sampaio, filho do fundador. Em 1940, uma nova capela de Nossa Senhora do Rosário foi erguida para receber os restos mortais do Padre Freitas.
 
