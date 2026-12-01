@@ -97,6 +97,11 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 .botao-catalogo svg { width: 1.05rem; height: 1.05rem; }
 .botao-catalogo:hover { background: var(--cal); color: var(--tinta); border-color: var(--cal); }
+/* Envie sua história: texto dourado no topo, para não competir com o Catálogo */
+.botao-envio { font-size: 0.95rem; font-weight: 600; white-space: nowrap; color: var(--latao); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.botao-envio:hover { border-color: var(--latao); }
+/* sem espaço no topo: fica só o convite no fim da página */
+@media (max-width: 1279px) { .botao-envio { display: none; } }
 
 /* ---------- Parede ---------- */
 
@@ -118,7 +123,12 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
   background-size: 220px 220px, cover, auto, auto, auto;
 }
 
-.parede:last-child { --altura-sala: 100dvh; } /* não há sala abaixo para mostrar */
+
+/* Convite depois da última sala */
+.convite { padding: 4.5rem 1.5rem 5rem; text-align: center; background: var(--grao), #1b120c; }
+.convite h2 { margin: 0 0 0.8rem; font-family: var(--titulo); font-weight: 400; font-size: clamp(1.9rem, 3.5vw, 2.8rem); }
+.convite p { max-width: 36em; margin: 0 auto 1.8rem; color: var(--cal-suave); text-wrap: balance; }
+.convite .botao-detalhe { display: inline-block; text-decoration: none; }
 
 /* rodapé de madeira pintada, como nas paredes de verdade */
 .parede::after {
