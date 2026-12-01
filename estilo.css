@@ -26,8 +26,6 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; }
-/* as salas "encaixam" na tela ao rolar, sem prender o visitante */
-html { scroll-snap-type: y proximity; }
 
 body {
   background: #140d09;
@@ -104,9 +102,9 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 
 .parede {
   position: relative;
-  height: 100dvh;
+  --altura-sala: 90dvh; /* menos que a tela: o topo da próxima sala fica à mostra */
+  height: var(--altura-sala);
   overflow: hidden;
-  scroll-snap-align: start;
   background-color: var(--parede);
   background-image:
     var(--grao),
@@ -119,6 +117,8 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
     radial-gradient(ellipse 120% 95% at 50% 40%, transparent 55%, rgba(10, 5, 2, 0.5));
   background-size: 220px 220px, cover, auto, auto, auto;
 }
+
+.parede:last-child { --altura-sala: 100dvh; } /* não há sala abaixo para mostrar */
 
 /* rodapé de madeira pintada, como nas paredes de verdade */
 .parede::after {
@@ -397,6 +397,20 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .marco:focus-visible .marco-ponto { outline: 2px solid var(--latao); outline-offset: 5px; }
 
 .parede-linha .navegacao { position: static; inset: auto; width: auto; margin: 0.6rem 0 0; }
+
+/* telas baixas (notebooks): cabeçalho mais compacto, para o caminho e os botões
+   caberem na sala sem esconder o topo da próxima */
+@media (min-width: 861px) and (max-height: 800px) {
+  .parede-linha { padding-bottom: 1.6rem; }
+  .linha-cabeca, .linha-cabeca p { max-width: none; }
+  .linha-cabeca .dica { margin-top: 0.8rem; }
+}
+@media (min-width: 861px) and (max-height: 700px) {
+  .parede-linha { padding-top: 5.6rem; }
+  .linha-cabeca .titulo-sala { font-size: 2.6rem; margin-bottom: 0.6rem; }
+  .caminho-janela { min-height: 280px; }
+  .marco-ano { font-size: 1.6rem; }
+}
 
 /* ---------- Molduras ---------- */
 
@@ -699,7 +713,7 @@ dialog::backdrop { background: rgba(12, 6, 3, 0.28); }
 @media (max-width: 860px) {
   .parede-linha { padding-top: 7.4rem; }
   .linha-cabeca { padding: 0 1.4rem; }
-  .caminho-janela { flex: none; height: 360px; min-height: 0; }
+  .caminho-janela { flex: none; height: 325px; min-height: 0; }
   .marco { width: 160px; }
   .marco-ano { font-size: 1.7rem; }
   .marco-titulo { max-width: 150px; font-size: 0.85rem; }
@@ -710,7 +724,7 @@ dialog::backdrop { background: rgba(12, 6, 3, 0.28); }
   /* Celular: obra, botões e placa empilhados, nessa ordem, sem espaços vazios.
      A altura da área das obras acompanha a obra em destaque (museu.js), então
      fotos deitadas sobem a placa e o "Ler a história" aparece sem rolar. */
-  .parede { display: flex; flex-direction: column; height: auto; min-height: 100dvh; padding: 7.2rem 0 2rem; }
+  .parede { display: flex; flex-direction: column; height: auto; min-height: var(--altura-sala); padding: 7.2rem 0 2rem; }
   .exposicao { display: contents; }
   /* abertura da sala (sem placa): texto e botões centralizados na altura da tela */
   .parede:has(.exposicao.abertura) { justify-content: center; }
