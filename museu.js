@@ -38,8 +38,9 @@
   // Linha do tempo: sempre em ordem cronológica, não importa a ordem no acervo
   salas.filter(ehLinha).forEach((s) => s.itens.sort((a, b) => a.ano - b.ano));
 
-  const foto = (f) => f
-    ? `<img src="${esc(f.arquivo)}?v=${window.versao || ""}"alt="${esc(f.legenda)}" data-arquivo="${esc(f.arquivo)}" draggable="false">`
+  // attr: "src" carrega já; "data-src" espera a sala chegar perto da tela
+  const foto = (f, attr = "src") => f
+    ? `<img loading="lazy" ${attr}="${esc(f.arquivo)}${window.versao ? "?v=" + window.versao : ""}" alt="${esc(f.legenda)}" data-arquivo="${esc(f.arquivo)}" draggable="false">`
     : `<div class="foto-pendente"><strong>Sem foto</strong></div>`;
 
   /* ---------- montagem: uma seção por sala ---------- */
@@ -86,12 +87,23 @@
           <span class="dica-setas" aria-hidden="true">${'<svg><use href="#i-divisa"/></svg>'.repeat(3)}</span></p></li>` +
       s.itens.map((it, j) =>
         `<li class="obra" data-pos="${j + 1}">
-          <button class="quadro moldura-${esc(it.moldura || s.moldura || "dourada")}" type="button" aria-label="${esc(it.titulo)}"><span class="quadro-foto">${foto(it.fotos?.[0])}</span></button>
+          <button class="quadro moldura-${esc(it.moldura || s.moldura || "dourada")}" type="button" aria-label="${esc(it.titulo)}"><span class="quadro-foto">${foto(it.fotos?.[0], "data-src")}</span></button>
         </li>`).join("");
     el.museu.append(secao);
     return secao;
   });
   const parte = (i, sel) => secoes[i].querySelector(sel);
+
+  // As fotos de cada sala só são baixadas quando ela está perto de aparecer
+  const carregador = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    carregador.unobserve(e.target);
+    e.target.querySelectorAll("img[data-src]").forEach((img) => {
+      img.loading = "eager"; // a sala inteira de uma vez, para as obras não mudarem de lugar ao navegar
+      img.src = img.dataset.src;
+    });
+  }), { rootMargin: "75% 0px" });
+  secoes.forEach((secao) => carregador.observe(secao));
 
   // Foto que ainda não existe na pasta → quadro provisório dizendo onde colocá-la
   document.addEventListener("error", (e) => {

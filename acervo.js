@@ -85,7 +85,7 @@ Por ter rompido o celibato e deixado muitos filhos, o padre deu origem a uma len
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/casarao-padre-freitas.jpg",
+              arquivo: "fotos/patrimonios/casarao-padre-freitas.webp",
               legenda:
                 "Casarão do Padre Freitas, a primeira casa de Piripiri (acima), e o mesmo local em 2020 (abaixo)",
               credito:
@@ -171,7 +171,7 @@ A Câmara Municipal começou a funcionar em 14 de janeiro de 1875, tendo Antôni
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/primeira-igreja.jpg",
+              arquivo: "fotos/linha-do-tempo/primeira-igreja.webp",
               legenda: "A primeira Igreja Matriz de Piripiri",
               credito:
                 "Almanaque de Piripiri, ano desconhecido, via grupo Peripery das Antigas",
@@ -206,7 +206,7 @@ Em 1922 nasceu ali Espedito de Freitas Rezende, que se tornaria embaixador do Br
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/casarao.jpg",
+              arquivo: "fotos/linha-do-tempo/casarao.webp",
               legenda:
                 "Foto da antiga residência da família Coelho de Rezende, atual Casarão do Embaixador",
               credito:
@@ -243,7 +243,7 @@ Nessa época, o Coronel Thomaz Rebello era o intendente de Piripiri, cargo que o
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/palacete-do-conselho.jpg",
+              arquivo: "fotos/patrimonios/palacete-do-conselho.webp",
               legenda:
                 "Palacete do Conselho em foto antiga (acima) e em 2021 (abaixo)",
               credito:
@@ -266,7 +266,7 @@ Depois de cerca de vinte anos sem uso, o prédio foi reformado em 1990 e transfo
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/usina.png",
+              arquivo: "fotos/linha-do-tempo/usina.webp",
               legenda: "O prédio da antiga usina, hoje Casa das Letras",
               credito:
                 "Fabiano Melo, ano desconhecido, via grupo Peripery das Antigas",
@@ -287,7 +287,7 @@ No mesmo ano, em 1º de abril, começaram as obras da barragem do Açude Caldeir
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/ferrovia.jpg",
+              arquivo: "fotos/linha-do-tempo/ferrovia.webp",
               legenda: "Vista aérea da antiga estação ferroviária de Piripiri",
               credito:
                 "NTE Núcleo de Tecnologia Educacional 3ª. GRE, ano desconhecido, via grupo Peripery das Antigas",
@@ -311,13 +311,13 @@ Também em 1940 foi fundado o Grupo Escolar Cassiana Rocha, inaugurado oficialme
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/rua-joao-de-freitas-1940.jpg",
+              arquivo: "fotos/linha-do-tempo/rua-joao-de-freitas-1940.webp",
               legenda: "Construção do calçamento da Rua João de Freitas",
               credito:
                 "Autor desconhecido, via blog História de Piripiri para Estudantes",
             },
             {
-              arquivo: "fotos/linha-do-tempo/rua-joao-de-freitas-1940-b.jpg",
+              arquivo: "fotos/linha-do-tempo/rua-joao-de-freitas-1940-b.webp",
               legenda: "Outra vista do calçamento da Rua João de Freitas",
               credito:
                 "Autor desconhecido, via blog História de Piripiri para Estudantes",
@@ -340,7 +340,7 @@ A primeira diretora foi D. Alda Rocha. No dia seguinte à criação do grupo, a 
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/cassiana-rocha.jpg",
+              arquivo: "fotos/linha-do-tempo/cassiana-rocha.webp",
               legenda:
                 "Fachada do Grupo Escolar Cassiana Rocha, ano desconhecido",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
@@ -383,7 +383,7 @@ A obra também trouxe gente nova para Piripiri. Foi a serviço da IFOCS que cheg
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/caldeirao.jpg",
+              arquivo: "fotos/linha-do-tempo/caldeirao.webp",
               legenda: "Vista do açude ainda em construção",
               credito:
                 "DNOCS, durante a construção, via grupo Peripery das Antigas",
@@ -405,7 +405,7 @@ A igreja fica de frente para a Praça da Bandeira, no Morro da Saudade, e é o c
 `,
           fotos: [
             {
-              arquivo: "fotos/linha-do-tempo/igreja.jpg",
+              arquivo: "fotos/linha-do-tempo/igreja.webp",
               legenda: "A Igreja Matriz construída pelos franciscanos",
               credito:
                 "Almanaque de Piripiri, ano desconhecido, via grupo Peripery das Antigas",
@@ -439,7 +439,7 @@ A igreja fica de frente para a Praça da Bandeira, no Morro da Saudade, e é o c
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/museu de perypery.JPG",
+              arquivo: "fotos/patrimonios/museu de perypery.webp",
               legenda: "Fachada do Museu",
               credito: "Moacir Ximenes, 2020",
             },
@@ -490,7 +490,7 @@ Complemento: o Padre Freitas celebrou a primeira missa de Piripiri na capela que
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/igreja.jpg",
+              arquivo: "fotos/patrimonios/igreja.webp",
               legenda: "Fachada da Igreja",
               credito: "@piripiri.piaui, 2026",
             },
@@ -513,7 +513,7 @@ No fim dos anos 2000, o museu ficou alguns anos fechado ao público. Foi reabert
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/museu de perypery.JPG",
+              arquivo: "fotos/patrimonios/museu de perypery.webp",
               legenda: "Fachada do Museu",
               credito: "Moacir Ximenes, 2020",
             },
@@ -534,7 +534,7 @@ O casarão fica no centro da cidade e é patrimônio cultural do Piauí: foi tom
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/casarao do embaixador.jpg",
+              arquivo: "fotos/patrimonios/casarao do embaixador.webp",
               legenda: "Fachada do Casarão do Expedito Rezende",
               credito: "Moacir Ximenes, 2020",
             },
@@ -555,7 +555,7 @@ A ideia de represar o rio veio das muitas estiagens do começo do século XX. A 
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/caldeirao.jpg",
+              arquivo: "fotos/patrimonios/caldeirao.webp",
               legenda: "Vista do açude",
               credito: "Foto de Jadson g, 2017",
             },
@@ -577,7 +577,7 @@ Hoje a Casa das Letras precisa com urgência de reforma, modernização, interne
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/casa das letras.jpg",
+              arquivo: "fotos/patrimonios/casa das letras.webp",
               legenda: "Fachada da Casa das Letras",
               credito: "Rodolfo de Sousa Pereira, 2021",
             },
@@ -600,7 +600,7 @@ A ferrovia nunca foi oficialmente desativada, mas os trilhos já foram arrancado
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/estacao.jpg",
+              arquivo: "fotos/patrimonios/estacao.webp",
               legenda: "Antiga estação ferroviária de Piripiri",
               credito: "Moacir Ximenes, 2019",
             },
@@ -621,7 +621,7 @@ Enquanto pertenceu à família Freitas, o casarão foi preservado. Depois foi ve
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/casarao-padre-freitas.jpg",
+              arquivo: "fotos/patrimonios/casarao-padre-freitas.webp",
               legenda:
                 "O casarão em foto antiga (acima) e o mesmo local em 2020 (abaixo)",
               credito:
@@ -644,7 +644,7 @@ Segundo Gérson Ribeiro, que morreu aos 104 anos em 2015, a casa também foi res
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/casarao-estevao-rabelo.jpg",
+              arquivo: "fotos/patrimonios/casarao-estevao-rabelo.webp",
               legenda: "Fachada do casarão na Praça da Bandeira",
               credito:
                 "Rodolfo de Sousa Pereira, via grupo Peripery das Antigas",
@@ -663,7 +663,7 @@ Segundo Gérson Ribeiro, que morreu aos 104 anos em 2015, a casa também foi res
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/palacete-do-conselho.jpg",
+              arquivo: "fotos/patrimonios/palacete-do-conselho.webp",
               legenda: "O palacete em foto antiga (acima) e em 2021 (abaixo)",
               credito:
                 "Fabiano Melo (foto antiga), via grupo Peripery das Antigas",
@@ -685,13 +685,13 @@ Na foto datada de 16 de outubro de 1944, aparece ao fundo a torre da antiga Igre
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/monumento-centenario-2018.jpg",
+              arquivo: "fotos/patrimonios/monumento-centenario-2018.webp",
               legenda: "O monumento em 30 de abril de 2018",
               credito:
                 "Rodolfo de Sousa Pereira, via grupo Peripery das Antigas",
             },
             {
-              arquivo: "fotos/patrimonios/monumento-centenario-1944.jpg",
+              arquivo: "fotos/patrimonios/monumento-centenario-1944.webp",
               legenda:
                 "O monumento em 16 de outubro de 1944, com a antiga matriz ao fundo",
               credito:
@@ -713,7 +713,7 @@ A paróquia veio depois do povoamento iniciado por volta de 1844 pelo fundador, 
 `,
           fotos: [
             {
-              arquivo: "fotos/patrimonios/portal-sesquicentenario.jpg",
+              arquivo: "fotos/patrimonios/portal-sesquicentenario.webp",
               legenda: "O Portal Sesquicentenário",
               credito:
                 "Rodolfo de Sousa Pereira, via grupo Peripery das Antigas",
@@ -750,7 +750,7 @@ Em seu testamento, de 1862, reconheceu doze filhos, dos quais descendem muitas f
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/padre-freitas-filho.jpg",
+              arquivo: "fotos/personalidades/padre-freitas-filho.webp",
               legenda:
                 "Domingos de Freitas Silva Júnior, filho do fundador (não se conhece retrato do Padre Freitas)",
               credito:
@@ -774,7 +774,7 @@ Gozava de tanto prestígio entre os piripirienses que foi nomeado curador dos fi
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/manoel-pedro-souza-bem.jpg",
+              arquivo: "fotos/personalidades/manoel-pedro-souza-bem.webp",
               legenda: "Professor Manoel Pedro de Souza Bem",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
             },
@@ -804,7 +804,7 @@ Complemento: Simplício nasceu em 1º de abril de 1841 e morreu em Manaus em 17 
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/simplicio rezende.jpg",
+              arquivo: "fotos/personalidades/simplicio rezende.webp",
               legenda: "Retrato de Simplício Rezende",
               credito: "Reprodução",
             },
@@ -828,13 +828,13 @@ Também se destacou na educação: em 9 de junho de 1889 foi nomeado Inspetor de
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/thomaz-rebello.jpg",
+              arquivo: "fotos/personalidades/thomaz-rebello.webp",
               legenda:
                 "Coronel Thomaz Rebello (recorte de foto com a esposa, Linoca Pires Rebello)",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
             },
             {
-              arquivo: "fotos/personalidades/thomaz-rebello-2.jpg",
+              arquivo: "fotos/personalidades/thomaz-rebello-2.webp",
               legenda: "Thomaz Rebello (recorte de foto com a filha, Angélica)",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
             },
@@ -858,7 +858,7 @@ Sua ligação com Piripiri veio pelo casamento com duas piripirienses: primeiro,
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/jose-narciso.jpg",
+              arquivo: "fotos/personalidades/jose-narciso.webp",
               legenda:
                 "José Narciso da Rocha Filho (recorte de foto com a esposa, Antonieta)",
               credito:
@@ -882,7 +882,7 @@ Católica fervorosa e catequista por vocação, sonhava ser freira. Começou a e
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/sinha-carvalho.jpg",
+              arquivo: "fotos/personalidades/sinha-carvalho.webp",
               legenda: "Sinhá Carvalho",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
             },
@@ -906,12 +906,12 @@ Em 1917 participou da fundação da Academia Piauiense de Letras, onde ocupou a 
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/baurelio-mangabeira.jpg",
+              arquivo: "fotos/personalidades/baurelio-mangabeira.webp",
               legenda: "Baurélio Mangabeira",
               credito: "Almanaque de Piripiri, via grupo Peripery das Antigas",
             },
             {
-              arquivo: "fotos/personalidades/baurelio-mangabeira-2.jpg",
+              arquivo: "fotos/personalidades/baurelio-mangabeira-2.webp",
               legenda: "Outro retrato de Baurélio Mangabeira",
               credito: "Reprodução: Portal Entretextos",
             },
@@ -935,12 +935,12 @@ Seu filho, o escritor José de Arimathéa Tito Filho, o A. Tito Filho (1924–19
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/arimathea-tito.jpg",
+              arquivo: "fotos/personalidades/arimathea-tito.webp",
               legenda: "Desembargador José de Arimathéa Tito",
               credito: "Acervo do Tribunal de Justiça do Piauí",
             },
             {
-              arquivo: "fotos/personalidades/a-tito-filho.jpg",
+              arquivo: "fotos/personalidades/a-tito-filho.webp",
               legenda: "O escritor A. Tito Filho, seu filho",
               credito: "Reprodução: Academia Piauiense de Letras",
             },
@@ -964,13 +964,13 @@ Morreu em 26 de fevereiro de 1975. Seu nome está na Unidade Escolar Aderson Fer
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/aderson-ferreira.jpg",
+              arquivo: "fotos/personalidades/aderson-ferreira.webp",
               legenda: "Aderson Alves Ferreira",
               credito:
                 "Quadro fotografado por Evonaldo Andrade, Almanaque de Piripiri",
             },
             {
-              arquivo: "fotos/personalidades/aderson-ferreira-2.jpg",
+              arquivo: "fotos/personalidades/aderson-ferreira-2.webp",
               legenda: "Aderson Ferreira em foto de corpo inteiro",
               credito: "Fabiano Melo, Almanaque de Piripiri",
             },
@@ -994,7 +994,7 @@ Em Piripiri, criou a Sociedade de Proteção à Maternidade e à Infância, que 
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/adauto-rezende.jpg",
+              arquivo: "fotos/personalidades/adauto-rezende.webp",
               legenda: "Adauto Coelho de Rezende",
               credito:
                 "Quadro fotografado por Evonaldo Andrade, Almanaque de Piripiri",
@@ -1019,7 +1019,7 @@ Alegre e festeiro, era conhecido pelas piadas e pelas rodas de forró pé de ser
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/joao-bandeira-monte.jpg",
+              arquivo: "fotos/personalidades/joao-bandeira-monte.webp",
               legenda:
                 "Dr. Bandeira Monte (recorte de foto com a filha, Lúcia Helena)",
               credito: "Reprodução: grupo Peripery das Antigas",
@@ -1044,7 +1044,7 @@ Em 1967 mudou-se para Teresina, onde se aposentou em 1968. Foi catequista e zela
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/luiza-assuncao.jpg",
+              arquivo: "fotos/personalidades/luiza-assuncao.webp",
               legenda: "Professora Luiza Assunção",
               credito: "Fabiano Melo, via grupo Peripery das Antigas",
             },
@@ -1068,7 +1068,7 @@ Morreu aos 90 anos, com muito orgulho da cidade que adotou e do título de Comen
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/isis-cavalcante.jpg",
+              arquivo: "fotos/personalidades/isis-cavalcante.webp",
               legenda: "Professora Isis Cavalcante de Freitas",
               credito: "Reprodução: grupo Peripery das Antigas",
             },
@@ -1091,7 +1091,7 @@ Morreu de tuberculose em 22 de abril de 1941, com apenas 25 anos e já aposentad
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/francisca-melo.jpg",
+              arquivo: "fotos/personalidades/francisca-melo.webp",
               legenda: "Francisca Holanda Felinto de Melo",
               credito:
                 "Quadro fotografado por Evonaldo Andrade, Almanaque de Piripiri",
@@ -1116,7 +1116,7 @@ Não chegou a ver publicado o seu único livro, Deslumbrado, editado dois meses 
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/jose-newton-freitas.jpg",
+              arquivo: "fotos/personalidades/jose-newton-freitas.webp",
               legenda: "O poeta José Newton de Freitas",
               credito: "Reprodução: grupo Peripery das Antigas",
             },
@@ -1146,7 +1146,7 @@ Complemento: segundo o internacionalista Aurino Gonçalves Dias Filho, Espedito 
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/espedito resende.jpg",
+              arquivo: "fotos/personalidades/espedito resende.webp",
               legenda: "Retrato",
               credito: "Reprodução",
             },
@@ -1170,12 +1170,12 @@ Lembrado como profissional sério, exigente e respeitado, formou gerações de j
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/giovani.jpg",
+              arquivo: "fotos/personalidades/giovani.webp",
               legenda: "Professor Giovani",
               credito: "Fabiano Melo, Almanaque de Piripiri",
             },
             {
-              arquivo: "fotos/personalidades/giovani-2.jpg",
+              arquivo: "fotos/personalidades/giovani-2.webp",
               legenda: "Outro retrato do Professor Giovani",
               credito: "Reprodução: Coordenação de Pedagogia UESPI/Piripiri",
             },
@@ -1199,7 +1199,7 @@ Ligado ao esporte e ao lazer, presidiu o Radar Futebol Clube e criou a festa Bro
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/paulo-machado.jpg",
+              arquivo: "fotos/personalidades/paulo-machado.webp",
               legenda: "Paulo Machado (recorte de um mosaico de fotos)",
               credito: "Fabiano Melo, Almanaque de Piripiri",
             },
@@ -1227,7 +1227,7 @@ Seu humor é refinado, crítico e político. Criou cerca de quarenta personagens
 `,
           fotos: [
             {
-              arquivo: "fotos/personalidades/joao claudio moreno.png",
+              arquivo: "fotos/personalidades/joao claudio moreno.webp",
               legenda: "Foto de João Cláudio Moreno",
               credito: "Reprodução",
             },
@@ -1257,7 +1257,7 @@ Seu humor é refinado, crítico e político. Criou cerca de quarenta personagens
 `,
           fotos: [
             {
-              arquivo: "fotos/festas/festejos.jpg",
+              arquivo: "fotos/festas/festejos.webp",
               legenda: "Vista áerea de novena",
               credito: "@piripiri.piaui, 2026",
             },
